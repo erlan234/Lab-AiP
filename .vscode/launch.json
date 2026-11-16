@@ -4,11 +4,12 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
+        
         {
             "type": "chrome",
             "request": "launch",
-            "name": "Open file06.html",
-            "file": "c:\\Users\\User\\Desktop\\index.html\\file06.html"
+            "name": "Open scriptJS.html",
+            "file": "c:\\Users\\User\\Desktop\\index.html\\fileblock4.html"
         }
     ]
 }
