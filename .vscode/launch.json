@@ -9,7 +9,7 @@
             "type": "chrome",
             "request": "launch",
             "name": "Open scriptJS.html",
-            "file": "c:\\Users\\User\\Desktop\\index.html\\fileblock4.html"
+            "file": "c:\\Users\\User\\Desktop\\index.html\\scriptJS.html"
         }
     ]
 }

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+    <script>
+        let elem1 = document.querySelector('#elem');//1
+        let value1 = elem1.getAttribute('value');
+        console.log(value1);
+
+        let elem2 = document.querySelector('#elem');//2
+        let class2 = elem2.getAttribute('class');
+        console.log(class2);
+    </script>
+
+    <script>
+        let elem3 = document.querySelector('#elem');//3
+        elem3.setAttribute('value', 'text');
+
+        let elem4 = document.querySelector('#elem');//4
+        elem4.setAttribute('class', 'valid');
+    </script>
+
+    <script>
+        let elem5 = document.querySelector('#elem');//5
+        elem5.removeAttribute('value');
+    </script>
+
+    <script>
+        let elem6 = document.querySelector('#elem');//6
+        let hasAttr6 = elem6.hasAttribute('value');
+        console.log(hasAttr6);
+    </script>
+
+    <script>
+        let elem7 = document.querySelector('#elem');//7
+        elem7.addEventListener('click', function() {
+            elem7.textContent += elem7.dataset.text;
+        });
+
+        let elems8 = document.querySelectorAll('div[data-num]');//8
+        for (let elem8 of elems8) {
+            elem8.addEventListener('click', function() {
+                elem8.textContent += elem8.dataset.num;
+            });
+        }
+
+        let btn9 = document.querySelector('#btn1');//9
+        let showBtn9 = document.querySelector('#btn2');
+        btn9.dataset.clicks = 0;
+        btn9.addEventListener('click', function() {
+            btn9.dataset.clicks = Number(btn9.dataset.clicks) + 1;
+        });
+        showBtn9.addEventListener('click', function() {
+            console.log(btn9.dataset.clicks);
+        });
+
+        let elem10 = document.querySelector('#elem');//10
+        elem10.addEventListener('blur', function() {
+            if (elem10.value.length !== Number(elem10.dataset.length)) {
+                console.log('Количество символов не совпадает');
+            }
+        });
+
+        let elem11 = document.querySelector('#elem');//11
+        elem11.addEventListener('blur', function() {
+            let len11 = elem11.value.length;
+            let min11 = Number(elem11.dataset.min);
+            let max11 = Number(elem11.dataset.max);
+            if (len11 < min11 || len11 > max11) {
+                console.log('Количество символов не попадает в диапазон');
+            }
+        });
+    </script>
+
+    <script>
+        let elem12 = document.querySelector('#elem');//12
+        elem12.addEventListener('click', function() {
+            let price12 = Number(elem12.dataset.productPrice);
+            let amount12 = Number(elem12.dataset.productAmount);
+            elem12.textContent += ' ' + (price12 * amount12);
+        });
+    </script>
+
+    <script>
+        let elems13 = document.querySelectorAll('p');//13
+        for (let i13 = 0; i13 < elems13.length; i13++) {
+            elems13[i13].setAttribute('data-num', i13 + 1);
+        }
+    </script>
+
+    <script>
+        let elem14 = document.querySelector('#elem');//14
+        let length14 = elem14.classList.length;
+        console.log(length14);
+
+        let elem15 = document.querySelector('#elem');//15
+        let classNames15 = elem15.classList;
+        for (let className15 of classNames15) {
+            console.log(className15);
+        }
+    </script>
+
+    <script>
+        let elem16 = document.querySelector('#elem');//16
+        elem16.classList.add('xxx');
+    </script>
+
+    <script>
+        let elem17 = document.querySelector('#elem');//17
+        elem17.classList.remove('www', 'zzz');
+    </script>
+
+    <script>
+        let elem18 = document.querySelector('#elem');//18
+        let contains18 = elem18.classList.contains('ggg');
+        console.log(contains18);
+    </script>
+
+    <script>
+        let elem19 = document.querySelector('#elem');//19
+        elem19.classList.toggle('www');
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+	<style>
+		.line-through-text {
+			text-decoration: line-through;
+		}
+		.bold-text {
+			font-weight: bold;
+		}
+		.red-text {
+			color: red;
+		}
+		hr {
+			clear: both;
+		}
+	</style>
+</head>
+<body>
+<div id="div-379">Див 379</div>
+<button id="btn-379">379: Ширина, высота и граница</button>
+<script> // 379
+'use strict';
+{
+	let div = document.querySelector('#div-379');
+	let btn = document.querySelector('#btn-379');
+
+	btn.addEventListener('click', function() {
+		div.style.width = '200px';
+		div.style.height = '100px';
+		div.style.border = '2px solid black';
+	});
+}
+</script>
+
+<hr>
+
+<div id="div-380">Див с текстом 380</div>
+<button id="btn-380">380: Шрифт 20px, верхняя граница и фон</button>
+<script> // 380
+'use strict';
+{
+	let div = document.querySelector('#div-380');
+	let btn = document.querySelector('#btn-380');
+
+	btn.addEventListener('click', function() {
+		div.style.fontSize = '20px';
+		div.style.borderTop = '3px solid blue';
+		div.style.backgroundColor = '#f0f0f0';
+	});
+}
+</script>
+
+<hr>
+
+<ul id="list-381">
+	<li>Пункт 1</li>
+	<li>Пункт 2</li>
+	<li>Пункт 3</li>
+</ul>
+<button id="btn-381">381: float left для li</button>
+<script> // 381
+'use strict';
+{
+	let items = document.querySelectorAll('#list-381 li');
+	let btn = document.querySelector('#btn-381');
+
+	btn.addEventListener('click', function() {
+		for (let item of items) {
+			item.style.cssFloat = 'left';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<p id="text-382">Абзац 382</p>
+<button id="strike-382">Перечеркнуть</button>
+<button id="bold-382">Сделать жирным</button>
+<button id="red-382">Сделать красным</button>
+<script> // 382 (2)
+'use strict';
+{
+	let p = document.querySelector('#text-382');
+	let strikeBtn = document.querySelector('#strike-382');
+	let boldBtn = document.querySelector('#bold-382');
+	let redBtn = document.querySelector('#red-382');
+
+	strikeBtn.addEventListener('click', function() {
+		p.classList.add('line-through-text');
+	});
+
+	boldBtn.addEventListener('click', function() {
+		p.classList.add('bold-text');
+	});
+
+	redBtn.addEventListener('click', function() {
+		p.classList.add('red-text');
+	});
+}
+</script>
+
+<hr>
+
+<p id="text-383">Абзац 383</p>
+<button id="strike-383">Перечеркнуть</button>
+<button id="bold-383">Сделать жирным</button>
+<button id="red-383">Сделать красным</button>
+<script> // 383 (1)
+'use strict';
+{
+	let p = document.querySelector('#text-383');
+	let strikeBtn = document.querySelector('#strike-383');
+	let boldBtn = document.querySelector('#bold-383');
+	let redBtn = document.querySelector('#red-383');
+
+	strikeBtn.addEventListener('click', function() {
+		p.classList.toggle('line-through-text');
+	});
+
+	boldBtn.addEventListener('click', function() {
+		p.classList.toggle('bold-text');
+	});
+
+	redBtn.addEventListener('click', function() {
+		p.classList.toggle('red-text');
+	});
+}
+</script>
+</body>
+</html>

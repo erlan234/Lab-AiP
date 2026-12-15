@@ -7397,7 +7397,7 @@ let func2 = function() {
 };
 function func3() {
 	console.log('!')
-};
+}
 
 
 
@@ -8588,518 +8588,3737 @@ let result = filter([1, 2, 3, 4, 5], elem => elem > 0);
 
 
 Замыкания
+
+function test() {
+	let num1 = 1;
+	let num2 = 2;
+	
+	return function() {
+		return num1 + num2;
+	}
+}
+
+let func = test();
+console.log(func());3
+
+
+
+
+
+function test() {
+	let num1 = 1;
+	let num2 = 2;
+	
+	return function() {
+		return num1 + num2;
+	}
+}
+
+console.log(test()());3
+
+
+
+
+
+function test() {
+	let num1 = 1;
+	
+	return function() {
+		return num1 + num2;
+	}
+}
+
+let num2 = 2;
+let func = test();
+console.log(func());3
+
+
+
+
+
+function test() {
+	let num = 1;
+	
+	return function() {
+		return num;
+	}
+}
+
+let num = 2;
+let func = test();
+console.log(func());1
+
+
+
+
+
+
+
+function test() {
+	let num = 1;
+	
+	return function() {
+		console.log(num);
+		num++;
+	};
+}
+
+let func1 = test(); // первый счетчик
+func1();  //выведет 1
+func1();  //выведет 2
+
+let func2 = test(); // второй счетчик
+func2();  //выведет 1
+func2();  //выведет 2
+
+1
+2
+1
+2
+
+
+
+
+function test() {
+	let num = 10;
+	
+	return function() {
+		console.log(num);
+		num--;
+	};
+}
+
+let func1 = test(); 
+func1();  
+func1();  
+
+let func2 = test(); 
+func2();  
+func2();  
+
+
+
+
+
+function test(start) {
+	let count = start;
+	
+	return function () {
+		if (count >= 0) {
+			console.log(count);
+			count--;
+		} else {
+			console.log("Отсчет окончен");
+    }
+  };
+}
+
+let func1 = test(3);
+
+func1(); 
+func1(); 
+func1(); 
+func1(); 
+func1(); 
+
+
+
+
+
+
+
+
+
+
+function func() {
+	let num = 0;
+	
+	return function() {
+		console.log(num);
+		num++;
+	};
+}
+
+func()();0
+func()();0
+func()();0
+
+
+
+
+
+
+
+
+
+function func() {
+	let num = 0;
+	
+	return function() {
+		console.log(num);
+		num++;
+	};
+}
+
+let test = func;
+
+test()();0
+test()();0
+test()();0
+
+
+
+
+
+
+
+let counter = 0;
+		
+function test() {
+	return function() {
+		console.log(counter);
+		counter++;
+	};
+}
+
+let func = test;
+
+let func1 = func();
+let func2 = func();
+func1();0
+func2();1
+func1();2
+func2();3
+
+
+
+
+
+
+function test() {
+	let counter = 0;
+	
+	return function() {
+		return function() {
+			console.log(counter);
+			counter++;
+		};
+	};
+}
+
+let func = test()();
+
+let func1 = func;
+let func2 = func;
+func1();0
+func2();1
+func1();2
+func2();3
+
+
+
+
+
+
+
+function test() {
+	let counter = 0;
+	
+	return function() {
+		return function() {
+			console.log(counter);
+			counter++;
+		};
+	};
+}
+
+let func = test();
+
+let func1 = func();
+let func2 = func();
+func1();0
+func2();1
+func1();2
+func2();3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+IIFE
+
+!function() {
+	console.log('!');
+}();!
+
+
+
+
+
+function() {
+	console.log('!');
+}();ошибка
+
+
+
+
+
+let result = function() {
+	return '!';
+}();
+
+console.log(result);
+!
+
+
+
+let result = function() {
+	return '!';
+};
+
+console.log(result);показывает код
+
+
+
+
+
+
+let result = function() {
+	return '!';
+};
+
+console.log(result());!
+
+
+
+
+let result = function() {return 1;}() + function() {return 2;}();
+console.log(result);3
+
+
+
+
+let result = (function() {
+	return '!';
+}());
+
+console.log(result);!
+
+
+
+
+let result = (function() {
+	return '!';
+})();
+
+console.log(result);!
+
+
+
+let result = (function() {
+	return '!';
+});
+
+console.log(result);код
+
+
+
+
+let result = (function() {
+	return '!';
+});
+
+console.log(result());!
+
+
+
+
+
+(function(num1, num2) {
+	console.log(num1 + num2);
+})(1, 2);3
+
+
+
+
+
+
+(function() {
+	// какой-то код
+	return function(){
+		return function(){
+			console.log('!');
+		}
+		
+	};
+})()()();
+
+
+
+(function(a) {
+  return function(b) {
+    console.log(a + b);
+  };
+})(1)(2); 
+
+
+
+
+(function(a) {
+	return function(b) {
+		return function (c){
+			console.log(a + b+c);
+		}
+		
+	};
+})(1)(2)(3); 
+
+
+
+
+let str = 'str';
+
+(function() {
+	console.log(1);
+})();1
+
+
+
+
+let str = 'str'
+
+(function() {
+	console.log(1);
+})();ошибка
+
+
+
+
+let func = (function() {
+	let num = 1;
+	
+	return function() {
+		console.log(num);
+		num++;
+	}
+})();
+
+func(); 
+func();
+func(); 
+func();
+
+
+
+let func = (function() {
+	let num = 1;
+	
+	return function() {
+		console.log(num);
+		num++;
+		if (num > 5) {
+			num = 1;
+		}
+	}
+})();
+
+func(); 
+func(); 
+func(); 
+func(); 
+func(); 
+func(); 
+func(); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Рекурсия
+
+
+
+
+
+function func(arr) {
+    
+    if (arr.length === 0) {
+        return;
+    }
+    
+    
+    console.log(arr.shift());
+    
+    
+    func(arr);
+}
+
+func([1, 2, 3, 4, 5]);
+
+
+
+
+
+
+
+function getSum(arr) {
+	
+	let sum = arr.shift() ** 2; 
+	
+	
+	if (arr.length !== 0) {
+		sum = getSum(arr) + sum;
+	}
+	
+	return sum;
+}
+
+console.log(getSum([1, 2, 3, 4, 5])); 
+
+
+
+
+
+let obj = {a: 1, b: {c: 2, d: 3, e: 4}, f: {g: 5, j: 6, k: {l: 7, m: {n: 8, o: 9}}}};
+
+function func(obj) {
+    for (let key in obj) {
+        if (typeof obj[key] === 'object') {
+            func(obj[key]);
+        } else {
+            console.log(obj[key]);
+        }
+    }
+}
+
+func(obj);
+
+
+
+
+
+
+let result = [];
+
+function func(arr) {
+    for (let elem of arr) {
+        if (typeof elem === 'object') {
+            func(elem);
+        } else {
+            result.push(elem);
+        }
+    }
+}
+
+func([1, [2, 7, 8], [3, 4, [5, [6, 7]]]]);
+console.log(result); 
+
+
+
+
+
+
+
+
+
+
+
+let obj = {a: 1, b: {c: 2, d: 3, e: 4}, f: {g: 5, j: 6, k: {l: 7, m: {n: 8, o: 9}}}};
+
+function func(obj) {
+	let sum = 0;
+	
+	
+	for (let key in obj) {
+		
+		if (typeof obj[key] == 'object') {
+			sum += func(obj[key]); 
+		} else {
+			sum += obj[key]; 
+		}
+	}
+	
+	return sum;
+}
+
+console.log(func(obj)); 
+
+
+
+
+
+
+
+let arr = [['a', 'b', 'c', 'd'], ['e', 'f'], ['g', ['j', 'k']]];
+
+function flat(array) {
+    let result = ''; 
+    
+    for (let elem of array) {
+        if (typeof elem === 'object') {
+           
+            result += flat(elem);
+        } else {
+            
+            result += elem;
+        }
+    }
+    
+    return result;
+}
+
+console.log(flat(arr)); 
+
+
+
+
+
+
+
+
+
+function func(arr) {
+	for (let i = 0; i < arr.length; i++) {
+		if (typeof arr[i] === 'object') {
+			arr[i] = func(arr[i]);
+		} else {
+			
+			arr[i] = arr[i] ** 2; 
+		}
+	}
+	
+	return arr;
+}
+
+console.log(func([1, [2, 7, 8], [3, 4], [5, [6, 7]]])); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Перебирающие методы
+
+
+
+let arr =[1,25,3,49,5,67];
+let cor=arr.map(function(elem){
+	return   Math.sqrt(elem)  ;
+});
+
+console.log(cor);
+
+
+
+
+
+
+let arr =['a','b','c','d'];
+let cor=arr.map(function(elem){
+	return elem +'!'  ;
+});
+
+console.log(cor);
+
+
+
+let arr = ['abc', 'def', 'ghi'];
+
+let result = arr.map(function(str) {
+    let newStr = ''; 
+    
+    
+    for (let i = str.length - 1; i >= 0; i--) {
+        newStr += str[i];
+    }
+    
+    return newStr;
+});
+
+console.log(result); 
+
+
+
+
+
+
+
+let arr = ['123', '456', '789'];
+
+let result = arr.map(function(str) {
+    
+    let chars = str.split('');
+    
+    
+    let numbers = chars.map(function(char) {
+        return Number(char);
+    });
+    
+    return numbers;
+});
+
+console.log(result); 
+
+
+
+
+
+let arr = [10, 20, 30, 40];
+
+let result = arr.map(function(elem, index) {
+    return elem * (index + 1); 
+});
+
+console.log(result); 
+
+
+
+
+let arr =[10,25,30];
+let sum =0;
+arr.forEach(function(elem) {
+	sum = elem**2 +sum;
+});
+
+console.log(sum);
+
+
+
+
+
+
+let arr =[-1,-2,3,4,5,-5,-67,-7,-6,-9,98];
+let res = arr.filter(function(elem) {
+	if (elem >= 0) {
+		return true;
+	} else {
+		return false;
+	}
+});
+
+console.log(res);
+
+
+
+
+
+
+
+
+let arr =[-1,-2,3,4,5,-5,-67,-7,-6,-9,98];
+let res = arr.filter(function(elem) {
+	if (elem <= 0) {
+		return true;
+	} else {
+		return false;
+	}
+});
+
+console.log(res);
+
+
+
+
+let arr =[-1,-2,3,4,5,-5,-67,-7,-6,-9,98];
+let res = arr.filter(function(elem) {
+	if (elem > 0 && elem < 10) {
+		return true;
+	} else {
+		return false;
+	}
+});
+
+console.log(res);
+
+
+
+
+
+let arr = ['apple', 'banana', 'cat', 'elephant', 'dog', 'python'];
+
+let result = arr.filter(function(str) {
+    return str.length > 5;
+});
+
+console.log(result); 
+
+
+
+
+let arr = [5, 10, 3, 20, 7, 4];
+
+
+let result1 = arr.filter(function(elem, index) {
+    return (elem * index) < 30;
+});
+console.log(result1); 
+
+
+let result2 = arr.filter(function(elem, index) {
+    return (elem * (index + 1)) < 30;
+});
+console.log(result2); 
+
+
+
+
+
+let arr = [1, 2, [3, 4], 5, [6, 7]];
+let result = arr.filter(function(elem) {
+    return typeof elem !== 'object';
+});
+console.log(result);
+
+
+
+
+let arr = [1, 5, 10, 2]; 
+
+let result = arr.every(function(elem) {
+    return elem > 0;
+});
+
+console.log(result); 
+
+
+
+
+
+
+let arr = [1, 2, 3, 4, 5];
+
+let result = arr.every(function(elem, index) {
+    return elem * (index + 1) < 30;
+});
+
+console.log(result); 
+
+
+
+
+
+let arr = [-2, -5, 0, 3, -1];
+
+let result = arr.some(function(elem) {
+    return elem > 0;
+});
+
+console.log(result); 
+
+
+
+
+
+let arr = [5, 10, 4, 8];
+
+let result = arr.some(function(elem, index) {
+    
+    return elem * (index + 1) > 30;
+});
+
+console.log(result); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Оператор spread
+
+
+
+
+function func(num1, num2, num3, num4, num5) {
+  return num1 + num2 + num3 + num4 + num5;
+}
+
+let arr = [1, 2, 3, 4, 5];
+
+
+let result = func(arr[0], arr[1], arr[2], arr[3], arr[4]);
+
+console.log(result); 
+
+
+
+
+
+
+
+
+
+function func(n1, n2, n3, n4, n5, n6, n7, n8) {
+	return (n1 + n2 + n3 + n4) * (n5 + n6 + n7 + n8);
+}
+
+console.log( func(1, ...[2, 3, 4], 5, ...[6], ...[7, 8]) );260
+
+
+
+
+
+
+let arr =[1,2,3,4,5,0];
+let min =Math.min(...arr);
+console.log(min);
+
+
+
+
+
+
+
+let arr1 = [1, 2, 3];
+let arr2 = [4, 5, 6];
+
+let arr  = ['a', ...arr1, 'b', 'c', ...arr2];
+console.log(arr);['a', 1, 2, 3, 'b', 'c', 4, 5, 6]
+
+
+
+
+
+
+
+let arr1 = [1, 2, 3];
+let arr2 = [4, 5, 6];
+
+let arr  = ['a', ...arr1, ...arr1, 'b', 'c'];
+console.log(arr);['a', 1, 2, 3, 1, 2, 3, 'b', 'c']
+
+
+
+
+
+
+
+let arr1 = [1, 2, 3];
+let arr2 = [...arr1, 4, 5, 6];
+
+let arr  = ['a', 'b', 'c', ...arr2];
+console.log(arr);['a', 'b', 'c', 1, 2, 3, 4, 5, 6]
+
+
+
+
+
+
+
+
+let arr1 = [1, 2, 3];
+let arr2 = [...arr1, 4, 5, 6];
+let arr3 = [...arr2, 7, 8, 9];
+
+let arr  = [0, ...arr3];
+console.log(arr);[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+
+
+
+
+
+
+let arr1 = [1, 2, 3];
+let arr2 = [...arr1];
+
+console.log(arr2);[1, 2, 3]
+
+
+
+
+let arr = [...'12345'];
+console.log(arr);['1', '2', '3', '4', '5']
+
+
+
+
+let arr = ['a', ...'12345'];
+console.log(arr);['a', '1', '2', '3', '4', '5']
+
+
+
+
+
+
+let arr = [...'12345', ...'56789'];
+console.log(arr);['1', '2', '3', '4', '5', '5', '6', '7', '8', '9']
+
+
+
+
+
+
+
+let arr1 = ['a', 'b', 'c'];
+let arr2 = [...arr1, ...'12345'];
+
+console.log(arr2);['a', 'b', 'c', '1', '2', '3', '4', '5']
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Оператор rest
+
+
+
+function get(...nums) {
+  let sum = 0;
+
+  
+  for (let num of nums) {
+    sum += num;
+  }
+
+ 
+  return sum / nums.length;
+}
+
+
+let result = get(1, 2, 3, 4, 5);
+console.log(result); 
+
+console.log(get(10, 20, 30)); 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Деструктуризация
+
+
+
+
+
+
+
+let arr = ['John', 'Smit', 'development', 'programmer', 2000];
+
+let [name,surname,department,position,salary]=arr;
+
+console.log(name);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function func() {
+	return ['John', 'Smit', 'development', 'programmer', 2000];
+}
+
+let [name,surname,department,position,salary] =func();
+
+
+console.log(name);
+
+
+
+
+
+let arr = ['John', 'Smit', 'development', 'programmer', 2000];
+
+
+let [,,development,position,]=arr;
+console.log(position);
+
+
+
+
+let arr = ['John', 'Smit', 'development', 'programmer', 2000];
+
+let [name, surname, ...info] = arr;
+
+
+
+
+
+let arr = ['John', 'Smit', 'development', 'programmer'];
+
+let [name, surname, department, position = 'trainee'] = arr;
+
+
+
+
+
+
+
+function Year() {
+	return (new Date()).getFullYear();
+}
+
+function Month() {
+	return (new Date()).getMonth() + 1;
+}
+
+function Day() {
+	return (new Date()).getDate();
+}
+
+let [year = Year(), month = Month(), day = Day()] = arr;
+
+
+
+
+
+
+
+let options = {
+	color: 'red',
+	width:  400,
+	height: 500,
+};
+
+
+
+let {color,width,height}=options;
+
+
+
+
+
+
+let options = {
+	color: 'red',
+	width:  400,
+	height: 500,
+};
+
+
+let { color:c, width:w, height:h}=options;
+
+console.log(h);
+
+
+
+
+let options = {
+	width: 400,
+	height: 500,
+};
+
+let { color = 'black', width, height } = options;
+
+
+
+
+
+let options = {
+	width: 400,
+	height: 500,
+};
+
+let { color: c = 'black', width: w, height: h } = options;
+
+
+
+
+function func([name, surname, department, position, salary]) {
+	
+}
+
+func(['John', 'Smit', 'development', 'programmer', 2000]);
+
+
+
+
+
+
+
+function func([name, surname, ...info]) {
+	
+}
+
+func(['John', 'Smit', 'development', 'programmer', 2000]);
+
+
+
+
+
+
+
+function func([name, surname, department, position = 'junior']) {
+}
+
+func(['John', 'Smit', 'development']);
+
+
+function func(department, [name, surname], [year, month, day]) {
+	
+}
+
+func('development', ['John', 'Smit'], [2018, 12, 31]);
+
+
+
+
+
+
+
+
+function func({ color, width, height }) {
+	
+}
+
+func({ color: 'red', width: 400, height: 500 });
+
+
+function func({ color = 'black', width, height }) {
+	
+}
+
+func({ color: 'red', width: 400, height: 500 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Время
+
+
+
+let date = new Date();
+
+
+console.log(date.getDate());
+
+
+
+
+
+
+let date = new Date();
+
+
+console.log(date.getMonth());
+
+
+
+
+
+
+let date = new Date();
+
+
+console.log(date.getFullYear());
+
+
+
+
+
+function Zero(num) {
+	if (num >= 0 && num <= 9) {
+		return '0' + num;
+	} else {
+		return num;
+	}
+}
+
+let date = new Date();
+
+let time =Zero(date.getHours()) +':' +Zero(date.getMinutes()) +':' +Zero(date.getSeconds());
+
+let dayMonthYear =
+	Zero(date.getDate()) +'.' +Zero(date.getMonth() + 1) +'.' +date.getFullYear();
+
+console.log(time + ' ' + dayMonthYear);
+
+
+
+
+let str='2026-12-12';
+let arr=str.split('-');
+let res =arr[2]+'/'+arr[1]+'/'+arr[0];
+console.log(res);
+
+
+
+let date=new Date;
+console.log(date.getDay());
+
+
+
+let date = new Date();
+let day = date.getDay();
+
+if (day === 0 || day === 6) {
+	console.log('выходной');
+} else {
+	console.log('рабочий');
+}
+
+
+
+let date = new Date();
+let day = date.getDay();
+
+let daysLeft = day === 0 ? 0 : 7 - day;
+console.log(daysLeft);
+
+
+
+
+let mon=new Date();
+let month=mon.getMonth();
+let months = [
+	'янв', 'фев', 'мар', 'апр', 'май', 'июн',
+	'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
+];
+
+
+console.log(months[month]);
+
+
+
+
+
+let date = new Date(2008, 4, 26);
+let day  = date.getDay();
+let days = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+
+console.log(days[day]);
+
+
+
+let date = new Date(2025, 0, 1);
+console.log(date.getTime());
+
+
+
+
+let date1 = new Date(1988, 2, 1);
+let date2 = new Date(2000, 0, 10);
+
+let diff = date2.getTime() - date1.getTime();
+let days = diff / (1000 * 60 * 60 * 24);
+
+console.log(days);
+
+
+
+let now = new Date();
+let birthday = new Date(2000, 0, 1); 
+
+let diff = now.getTime() - birthday.getTime();
+let months = diff / (1000 * 60 * 60 * 24 * 30.4375);
+
+console.log(Math.floor(months));
+
+
+
+
+
+
+
+
+
+
+
+
+let date1 = new Date(2000, 8, 1);
+let date2 = new Date(2010, 1, 15);
+
+let diff = date2 - date1;
+console.log(diff);
+
+
+let date1 = new Date(2000, 8, 1);
+let date2 = new Date(2010, 1, 15);
+
+let diff = date2 - date1;
+let days = diff / (1000 * 60 * 60 * 24);
+
+console.log(days);
+
+
+
+let date1 = new Date(2000, 8, 1);
+let date2 = new Date(2010, 1, 15);
+
+let diff = date2 - date1;
+let months = diff / (1000 * 60 * 60 * 24 * 30.4375);
+
+console.log(months);
+
+
+
+
+
+let date1 = new Date(2000, 8, 1);
+let date2 = new Date(2010, 1, 15);
+
+let diff = date2 - date1;
+let years = diff / (1000 * 60 * 60 * 24 * 365.25);
+
+console.log(years);
+
+
+
+
+let date = new Date(2018, 1, 35);
+console.log(date);Wed Mar 07 2018 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+let date = new Date(2018, 15, 1);
+console.log(date); Mon Apr 01 2019 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+
+
+let date = new Date(2018, 3, 31);
+console.log(date); // Tue May 01 2018 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+
+
+let date = new Date(2018, 1, 31);
+console.log(date);Sat Mar 03 2018 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+let date = new Date(2018, 12, 33);
+console.log(date);Sat Feb 02 2019 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+let date = new Date(2018, 33, 33);
+console.log(date);Mon Nov 02 2020 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+
+let date = new Date(2018, 5, 0);
+console.log(date);Thu May 31 2018 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+
+
+let date = new Date(2018, 0, 0);
+console.log(date);Sun Dec 31 2017 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+
+
+let date = new Date(2018, -12, -33);
+console.log(date);Mon Nov 28 2016 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+
+
+let date = new Date(2018, 0, 1, 23, 0, 60);
+console.log(date);
+
+
+
+
+let date = new Date(2018, 0, 1, 23, 60, 0);
+console.log(date); Tue Jan 02 2018 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+
+let date = new Date(2018, 0, 1, 100, 100, 100);
+console.log(date);Fri Jan 05 2018 05:41:40 GMT+0300 (Москва, стандартное время)
+
+
+
+
+
+function Day(year, month) {
+	let date = new Date(year, month + 1, 0);
+	return date.getDate();
+}
+
+console.log(Day(2020, 2)); 
+console.log(Day(2024, 1)); 
+
+
+
+
+let date = new Date(2025, 5, 0);
+let days = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+
+console.log(days[date.getDay()]); 
+
+
+
+
+function isLeap(year) {
+	let date = new Date(year, 2, 0);
+	return date.getDate() === 29;
+}
+
+console.log(isLeap(2024)); // true
+console.log(isLeap(2025)); // false
+
+
+
+function checkDate(year, month, day) {
+	let date = new Date(year, month, day);
+
+	return (
+		date.getFullYear() === year &&
+		date.getMonth() === month &&
+		date.getDate() === day
+	);
+}
+
+console.log(checkDate(2024, 1, 29)); 
+
+
+
+
+let now  = new Date(); 
+let date = new Date(now.getFullYear(), 11, 31); 
+console.log(date.getDay());
+
+
+
+
+
+Нет, проблемы не будет.
+
+Если передать в new Date(...) месяц -1, JavaScript сам поймёт, что это на один месяц раньше января, и автоматически перенесёт дату на декабрь прошлого года.
+
+
+
+let now = new Date();
+let date = new Date(now.getFullYear(), now.getMonth() - 1, now.getDate());
+
+let days = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+console.log(days[date.getDay()]);
+
+
+
+
+
+let now  = new Date();
+let date = new Date(now.getFullYear() + 1, 11, 31);
+
+
+console.log(date);Fri Dec 31 2027 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+let now  = new Date();
+let date = new Date(now.getFullYear() + 1, 11, 8);
+
+
+console.log(date);Wed Dec 08 2027 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+
+let now  = new Date();
+let date = new Date(now.getFullYear() -1, 11, 8);
+
+
+console.log(date);Mon Dec 08 2025 00:00:00 GMT+0300 (Москва, стандартное время)
+
+
+
+let date1 = new Date(2026, 0, 1); 
+let date2 = new Date(2026, 8, 10);
+
+console.log(date1 - date2);
+
+
+
+
+let now = new Date(); // текущая дата
+
+let date1 = new Date(now.getFullYear(), now.getMonth(), 20);
+
+let date2 = new Date(now.getFullYear(), now.getMonth() + 1, 10);
+
+
+let diff = date2 - date1;
+let days = diff / (1000 * 60 * 60 * 24);
+
+console.log(days); 
+
+
+
+
+
+
+let now = new Date();
+
+
+let dayNoon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 12);
+
+
+let hours = (now - dayNoon) / (1000 * 60 * 60);
+
+console.log(hours); 
+
+
+
+
+
+let now = new Date();
+
+
+let startDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+
+let seconds = now - startDay;
+
+
+let hours = seconds / (1000 * 60 * 60);
+
+console.log(hours);
+
+
+
+
+
+
+
+let now = new Date();
+
+
+let endDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+
+
+let seconds = endDay - now;
+
+
+let hours = seconds / (1000 * 60 * 60);
+
+console.log(hours);
+
+
+
+
+let now = new Date();
+let Year = now.getFullYear();
+let count = 0;
+
+
+for (let year = 2000; year <= Year; year++) {
+    
+    let date = new Date(year, 0, 1);
+    
+    
+    let day = date.getDay();
+    
+    
+    if (day === 0 || day === 6) {
+        count++;
+    }
+}
+
+console.log("Количество выходных " + Year  + count);
+
+
+
+
+
+
+
+
+
+
+
+let now = new Date();
+let startDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+let seconds= (now - startOfDay) / 1000;
+
+console.log(Math.floor(seconds)); 
+
+
+
+
+
+
+
+
+let now = new Date();
+let endDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+let seconds= (endDay - now) / 1000;
+
+console.log(seconds);
+
+
+
+
+
+
+
+
+let now = new Date();
+let Year = now.getFullYear();
+let nextYear = new Date(Year + 1, 0, 1); 
+let daysLeft = (nextYear - now) / (1000 * 60 * 60 * 24);
+
+console.log(daysLeft); 
+
+
+
+
+let now = new Date();
+let Year = now.getFullYear();
+let count = 0;
+
+for (let month = 0; month <= 11; month++) {
+    let date = new Date(Year, month, 13);
+    if (date.getDay() === 5) { 
+        count++;
+    }
+}
+
+console.log("Пятниц " + Year +  count);
+
+
+
+let now = new Date();
+let Months = new Date(now.getFullYear(), now.getMonth() - 3, now.getDate());
+
+console.log("Год 3 месяца назад: " + Months.getFullYear());
+
+
+
+
+
+
+
+
+
+let now = new Date();
+
+let Month = new Date(now.getFullYear(), now.getMonth() + 1, 0); 
+
+let days = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+console.log(days[Month.getDay()]);
+
+
+
+let now = new Date();
+let year = now.getFullYear();
+
+
+let isLeap = false;
+
+
+if (year % 4 === 0) {
+    isLeap = true;
+}
+
+if (year % 100 === 0) {
+    isLeap = false;
+}
+
+if (year % 400 === 0) {
+    isLeap = true;
+}
+
+
+if (isLeap) {
+    console.log(year + " год — високосный");
+} else {
+    console.log(year + " год — не високосный");
+}
+
+
+
+
+
+let now = new Date();
+let year = now.getFullYear();
+
+let prev = year - 1;
+while (!((prev % 400 === 0) || (prev % 4 === 0 && prev % 100 !== 0))) {
+    prev--;
+}
+
+console.log("Предыдущий високосный год: " + prev);
+
+
+
+
+
+
+let now = new Date();
+let year = now.getFullYear();
+
+let Leap = year + 1;
+while (!((Leap % 400 === 0) || (Leap % 4 === 0 && Leap % 100 !== 0))) {
+    Leap++;
+}
+
+console.log("Следующий високосный год: " + Leap);
+
+
+
+
+let date1 = '2020-11-30';
+let date2 = '2020-12-01';
+
+
+let d1 = new Date(date1);
+let d2 = new Date(date2);
+
+if (d1 > d2) {
+    console.log('date1 больше, чем date2');
+} else if (d1 < d2) {
+    console.log('date2 больше, чем date1');
+} else {
+    console.log('Даты равны');
+}
+
+
+
+
+
+
+
+
+let date1 = '09-21';
+let date2 = '09-23';
+
+if (date1 > date2) {
+    console.log('date1 больше, чем date2');
+} else if (date1 < date2) {
+    console.log('date2 больше, чем date1');
+} else {
+    console.log('Даты равны');
+}
+
+
+let date = '08-20'; 
+
+if (date >= '03-21' && date <= '04-19') {
+    console.log('Овен');
+} else if (date >= '04-20' && date <= '05-20') {
+    console.log('Телец');
+} else if (date >= '05-21' && date <= '06-20') {
+    console.log('Близнецы');
+} else if (date >= '06-21' && date <= '07-22') {
+    console.log('Рак');
+} else if (date >= '07-23' && date <= '08-22') {
+    console.log('Лев');
+} else if (date >= '08-23' && date <= '09-22') {
+    console.log('Дева');
+} else if (date >= '09-23' && date <= '10-22') {
+    console.log('Весы');
+} else if (date >= '10-23' && date <= '11-21') {
+    console.log('Скорпион');
+} else if (date >= '11-22' && date <= '12-21') {
+    console.log('Стрелец');
+} else if (date >= '12-22' || date <= '01-19') {
+    console.log('Козерог');
+} else if (date >= '01-20' && date <= '02-18') {
+    console.log('Водолей');
+} else if (date >= '02-19' && date <= '03-20') {
+    console.log('Рыбы');
+}
+
+
+
+
+
+
+
+let now = new Date();
+let noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0);
+
+if (now >= noon) {
+	console.log('Полдень уже был');
+} else {
+	console.log('Полдень ещё не наступил');
+}
+
+
+let now = new Date();
+let fifteenth = new Date(now.getFullYear(), now.getMonth(), 15);
+
+if (now >= fifteenth) {
+	console.log('Половина месяца уже прошла');
+} else {
+	console.log('Половина месяца ещё не прошла');
+}
+
+
 */
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Введение в DOM  ЗАДАНИЕ 340
+let elem1 = document.querySelector('#elem1');
+let elem2 = document.querySelector('#elem2');
+let elem3 = document.querySelector('#elem3');
+
+console.log(elem1);
+console.log(elem2);
+console.log(elem3);
+
+// ЗАДАНИЕ 341
+let elem1 = document.querySelector('#elem1');
+let elem2 = document.querySelector('#elem2');
+let elem3 = document.querySelector('#elem3');
+
+console.log(elem1);
+console.log(elem2);
+console.log(elem3);
+
+// 342(1)
+let elem1 = document.querySelector('#block p');
+console.log(elem1);
+
+// 342(2)
+let elem2 = document.querySelector('.block p');
+console.log(elem2);
+
+// 342(3)
+let elem3 = document.querySelector('.www');
+console.log(elem3);
+
+// 343
+let button1 = document.querySelector('#button1');
+let button2 = document.querySelector('#button2');
+let button3 = document.querySelector('#button3');
+
+button1.addEventListener('click', function () {
+    console.log('1');
+});
+
+button2.addEventListener('click', function () {
+    console.log('2');
+});
+
+button3.addEventListener('click', function () {
+    console.log('3');
+});
+
+// 344
+let button1 = document.querySelector('#button1');
+let button2 = document.querySelector('#button2');
+
+function func1() {
+    console.log(1);
+}
+
+function func2() {
+    console.log(2);
+}
+
+// Привязываем функции к кнопкам
+button1.addEventListener('click', func1);
+button2.addEventListener('click', func2);
+
+// 345
+function func() {
+    console.log('message');
+}
+
+let elem1 = document.querySelector('#elem1');
+let elem2 = document.querySelector('#elem2');
+let elem3 = document.querySelector('#elem3');
+let elem4 = document.querySelector('#elem4');
+let elem5 = document.querySelector('#elem5');
+
+// Привязываем функцию ко всем 5-ти абзацам
+elem1.addEventListener('click', func);
+elem2.addEventListener('click', func);
+elem3.addEventListener('click', func);
+elem4.addEventListener('click', func);
+elem5.addEventListener('click', func);
+
+// 346
+function func1() {
+    console.log('1');
+}
+
+function func2() {
+    console.log('2');
+}
+
+function func3() {
+    console.log('3');
+}
+
+let elem = document.querySelector('#elem');
+
+elem.addEventListener('click', func1);
+elem.addEventListener('click', func2);
+elem.addEventListener('click', func3);
+
+// 347(1)
+let button = document.querySelector('#button');
+
+button.addEventListener('dblclick', function () {
+    console.log('Произошел двойной клик!');
+});
+
+// 347(2)
+let button = document.querySelector('#button');
+
+button.addEventListener('mouseover', function () {
+    console.log('Курсор наведен на кнопку!');
+});
+
+// 347(3)
+let button = document.querySelector('#button');
+
+button.addEventListener('mouseout', function () {
+    console.log('Курсор ушел с кнопки!');
+});
+
+// 347(4)
+let button = document.querySelector('#button');
+
+button.addEventListener('mouseover', function () {
+    console.log('Курсор наведен на кнопку!');
+});
+
+button.addEventListener('mouseout', function () {
+    console.log('Курсор ушел с кнопки!');
+});
+
+
+// 348(1)
+let elem1 = document.querySelector('#elem1');
+let btn1 = document.querySelector('#btn1');
+btn1.addEventListener('click', function () {
+    console.log(elem1.textContent);
+});
+
+// 348(2)
+let elem2 = document.querySelector('#elem2');
+let btn2 = document.querySelector('#btn2');
+btn2.addEventListener('click', function () {
+    elem2.textContent = 'Новый текст';
+});
+
+// 348(3)
+let elem3_1 = document.querySelector('#elem3_1');
+let elem3_2 = document.querySelector('#elem3_2');
+let btn3 = document.querySelector('#btn3');
+btn3.addEventListener('click', function () {
+    let sum = Number(elem3_1.textContent) + Number(elem3_2.textContent);
+    console.log(sum);
+});
+
+// 348(4)
+let elem4_1 = document.querySelector('#elem4_1');
+let elem4_2 = document.querySelector('#elem4_2');
+let elem4_3 = document.querySelector('#elem4_3');
+let div4 = document.querySelector('#div4');
+let btn4 = document.querySelector('#btn4');
+btn4.addEventListener('click', function () {
+    let sum = Number(elem4_1.textContent) + Number(elem4_2.textContent) + Number(elem4_3.textContent);
+    div4.textContent = sum;
+});
+
+// 348(5)
+let elem5 = document.querySelector('#elem5');
+let btn5 = document.querySelector('#btn5');
+btn5.addEventListener('click', function () {
+    let num = Number(elem5.textContent);
+    elem5.textContent = num + 1;
+});
+
+// 348(6)
+let elem6 = document.querySelector('#elem6');
+let btn6 = document.querySelector('#btn6');
+btn6.addEventListener('click', function () {
+    elem6.textContent = elem6.textContent + '!';
+});
+
+// 349(1)
+let elem1 = document.querySelector('#elem1');
+let btn1 = document.querySelector('#btn1');
+btn1.addEventListener('click', function () {
+    console.log(elem1.innerHTML);
+});
+
+// 349(2)
+let elem2 = document.querySelector('#elem2');
+let btn2 = document.querySelector('#btn2');
+btn2.addEventListener('click', function () {
+    elem2.innerHTML = '<b>новый жирный текст</b>';
+});
+
+// 350(1)
+let elem1 = document.querySelector('#elem1');
+let btn1 = document.querySelector('#btn1');
+btn1.addEventListener('click', function () {
+    console.log(elem1.type);
+});
+
+// 350(2)
+let elem2 = document.querySelector('#elem2');
+let btn2 = document.querySelector('#btn2');
+btn2.addEventListener('click', function () {
+    elem2.type = 'submit';
+});
+
+// 350(3)
+let link3 = document.querySelector('#link3');
+let btn3 = document.querySelector('#btn3');
+let res3 = document.querySelector('#res3');
+btn3.addEventListener('click', function () {
+    res3.textContent = link3.href;
+});
+
+// 350(4)
+let link4 = document.querySelector('#link4');
+let btn4 = document.querySelector('#btn4');
+btn4.addEventListener('click', function () {
+    link4.textContent = link4.textContent + ' (' + link4.href + ')';
+});
+
+// 350(5)
+let img5 = document.querySelector('#img5');
+let btn5 = document.querySelector('#btn5');
+let res5 = document.querySelector('#res5');
+btn5.addEventListener('click', function () {
+    res5.textContent = img5.src;
+});
+
+// 350(6)
+let img6 = document.querySelector('#img6');
+let btn6 = document.querySelector('#btn6');
+btn6.addEventListener('click', function () {
+    img6.width = 300;
+});
+
+// 350(7)
+let img7 = document.querySelector('#img7');
+let btn7 = document.querySelector('#btn7');
+btn7.addEventListener('click', function () {
+    img7.width = img7.width * 2;
+});
+
+// 350(8)
+let img8_1 = document.querySelector('#img8_1');
+let img8_2 = document.querySelector('#img8_2');
+let btn8_1 = document.querySelector('#btn8_1');
+let btn8_2 = document.querySelector('#btn8_2');
+
+btn8_1.addEventListener('click', function () {
+    img8_2.src = img8_1.src;
+});
+
+btn8_2.addEventListener('click', function () {
+    img8_1.src = img8_2.src;
+});
+
+// 351(1)
+let input1 = document.querySelector('#input1');
+let btn1 = document.querySelector('#btn1');
+btn1.addEventListener('click', function () {
+    input1.value = 'Какой-то текст';
+});
+
+// 351(2)
+let input2 = document.querySelector('#input2');
+let btn2 = document.querySelector('#btn2');
+let res2 = document.querySelector('#res2');
+btn2.addEventListener('click', function () {
+    res2.textContent = input2.value;
+});
+
+// 351(3)
+let input3_1 = document.querySelector('#input3_1');
+let input3_2 = document.querySelector('#input3_2');
+let btn3 = document.querySelector('#btn3');
+btn3.addEventListener('click', function () {
+    let num = Number(input3_1.value);
+    input3_2.value = num * num;
+});
+
+// 351(4)
+let input4_1 = document.querySelector('#input4_1');
+let input4_2 = document.querySelector('#input4_2');
+let btn4 = document.querySelector('#btn4');
+btn4.addEventListener('click', function () {
+    let temp = input4_1.value;
+    input4_1.value = input4_2.value;
+    input4_2.value = temp;
+});
+
+// 351(5)
+let input5_1 = document.querySelector('#input5_1');
+let input5_2 = document.querySelector('#input5_2');
+let input5_3 = document.querySelector('#input5_3');
+let input5_4 = document.querySelector('#input5_4');
+let input5_5 = document.querySelector('#input5_5');
+let btn5 = document.querySelector('#btn5');
+let res5 = document.querySelector('#res5');
+
+btn5.addEventListener('click', function () {
+    let sum = Number(input5_1.value) + Number(input5_2.value) + Number(input5_3.value) + Number(input5_4.value) + Number(input5_5.value);
+    res5.textContent = sum / 5;
+});
+
+// 352(1)
+let input1 = document.querySelector('#input1');
+input1.addEventListener('focus', function () {
+    input1.value = '1';
+});
+input1.addEventListener('blur', function () {
+    input1.value = '2';
+});
+
+// 352(2)
+let input2 = document.querySelector('#input2');
+input2.addEventListener('blur', function () {
+    let num = Number(input2.value);
+    console.log(num * num);
+});
+
+// 352(3)
+let input3 = document.querySelector('#input3');
+input3.addEventListener('focus', function () {
+    input3.value = '';
+});
+
+// 353(1)
+let elem1 = document.querySelector('#elem1');
+let btn1 = document.querySelector('#btn1');
+btn1.addEventListener('click', function () {
+    console.log(elem1.className);
+});
+
+// 353(2)
+let elem2 = document.querySelector('#elem2');
+let btn2 = document.querySelector('#btn2');
+btn2.addEventListener('click', function () {
+    elem2.className = 'some-class';
+});
+
+// 353(3)
+let elem3 = document.querySelector('#elem3');
+let btn3 = document.querySelector('#btn3');
+btn3.addEventListener('click', function () {
+    let classes = elem3.className.split(' ');
+    console.log(classes);
+});
+
+// 354
+console.log(document.querySelector('#image').src);
+
+// 355
+let image = document.querySelector('#image');
+
+console.log(image.src);
+console.log(image.width);
+console.log(image.height);
+
+// 356(1)
+let input1 = document.querySelector('#input1');
+
+input1.addEventListener('focus', function () {
+    this.value = '1';
+});
+
+input1.addEventListener('blur', function () {
+    this.value = '2';
+});
+
+// 356(2)
+let btn2 = document.querySelector('#btn2');
+
+btn2.addEventListener('click', function () {
+    let num = Number(this.textContent);
+    this.textContent = num + 1;
+});
+
+// 357(1)
+let paragraphs = document.querySelectorAll('.para');
+
+function addExclamation() {
+    this.textContent = this.textContent + '!';
+}
+
+paragraphs.forEach(function (para) {
+    para.addEventListener('click', addExclamation);
+});
+
+
+// 357(2)
+let inputs = document.querySelectorAll('.num-input');
+
+function squareValue() {
+    let num = Number(this.value);
+    this.value = num * num;
+}
+
+inputs.forEach(function (input) {
+    input.addEventListener('blur', squareValue);
+});
+
+// 358(1)
+let elems1 = document.querySelectorAll('.elem1');
+let btn1 = document.querySelector('#btn1');
+
+btn1.addEventListener('click', function () {
+    for (let elem of elems1) {
+        elem.textContent = 'text';
+    }
+});
+
+// 358(2)
+let elems2 = document.querySelectorAll('.elem2');
+let btn2 = document.querySelector('#btn2');
+
+btn2.addEventListener('click', function () {
+    let i = 1;
+    for (let elem of elems2) {
+        elem.textContent = elem.textContent + i;
+        i++;
+    }
+});
+
+// 358(3)
+let inputs3 = document.querySelectorAll('.num');
+let res3 = document.querySelector('#res3');
+let btn3 = document.querySelector('#btn3');
+
+btn3.addEventListener('click', function () {
+    let sum = 0;
+    for (let input of inputs3) {
+        sum += Number(input.value);
+    }
+    res3.textContent = sum;
+});
+
+// 359(1)
+function func() {
+    this.value = Number(this.value) + 1;
+}
+
+let inputs = document.querySelectorAll('.inp');
+
+for (let input of inputs) {
+    input.addEventListener('blur', func);
+}
+
+
+// 359(2)
+let paragraphs = document.querySelectorAll('.num-p');
+
+for (let p of paragraphs) {
+    p.addEventListener('click', function () {
+        this.textContent = Number(this.textContent) * Number(this.textContent);
+    });
+}
+
+// 360
+let divs = document.querySelectorAll('div');
+
+for (let div of divs) {
+    div.addEventListener('click', function () {
+        this.textContent++;
+    });
+}
+
+// 361(1)
+let link = document.querySelector('#link');
+let btn1 = document.querySelector('#btn1');
+
+btn1.addEventListener('click', function () {
+    link.textContent = link.textContent + ' (' + link.href + ')';
+    this.removeEventListener('click', arguments.callee);
+});
+
+// 361(2)
+let btn2 = document.querySelector('#btn2');
+
+btn2.addEventListener('click', function func() {
+    let num = Number(this.textContent);
+    this.textContent = num + 1;
+
+    if (Number(this.textContent) >= 10) {
+        this.removeEventListener('click', func);
+    }
+});
+
+// 362
+let elems = document.querySelectorAll('.para');
+
+for (let elem of elems) {
+    elem.addEventListener('click', func);
+}
+
+function func() {
+    this.textContent = this.textContent + '!';
+    this.removeEventListener('click', func);
+}
+
+// 363(1)
+let items1 = document.querySelectorAll('#list1 li');
+
+for (let li of items1) {
+    li.addEventListener('click', function () {
+        this.textContent = Number(this.textContent) + 1;
+    });
+}
+
+// 363(2)
+let items2 = document.querySelectorAll('#list2 li');
+
+for (let li of items2) {
+    li.addEventListener('click', function func() {
+        this.textContent = Number(this.textContent) + 1;
+        this.removeEventListener('click', func);
+    });
+}
+
+// 363(3)
+let items3 = document.querySelectorAll('#list3 li');
+
+for (let li of items3) {
+    li.addEventListener('click', function func() {
+        let num = Number(this.textContent);
+
+        if (num < 10) {
+            this.textContent = num + 1;
+        } else {
+            this.removeEventListener('click', func);
+        }
+    });
+}
+
+// 364
+let elems = document.querySelectorAll('li');
+let sum = 0;
+
+for (let elem of elems) {
+    let text = elem.textContent;
+    let digitsSum = 0;
+
+    for (let char of text) {
+        digitsSum += Number(char);
+    }
+
+    if (digitsSum === 6) {
+        console.log(text);
+        sum += Number(text);
+    }
+}
+
+console.log('Сумма: ' + sum);
+
+// 365(1)
+let elems1 = document.querySelectorAll('p');
+for (let elem of elems1) {
+    elem.textContent += '!';
+}
+
+// 365(2)
+let elems2 = document.querySelectorAll('p');
+for (let elem of elems2) {
+    elem.addEventListener('click', function () {
+        this.textContent = Number(this.textContent) + 1;
+    });
+}
+
+// 365(3)
+let button3 = document.querySelector('button');
+let elem3 = document.querySelector('p');
+button3.addEventListener('click', function () {
+    elem3.innerHTML = '<b>' + elem3.innerHTML + '</b>';
+});
+
+// 365(4)
+let button4 = document.querySelector('button');
+let elems4 = document.querySelectorAll('p');
+button4.addEventListener('click', function () {
+    let sum = 0;
+    for (let elem of elems4) {
+        sum += Number(elem.textContent);
+    }
+    console.log(sum);
+});
+
+// 365(5)
+let elems5 = document.querySelectorAll('p');
+for (let elem of elems5) {
+    elem.addEventListener('click', function () {
+        this.textContent += '!';
+    });
+}
+
+// 365(6)
+let button6 = document.querySelector('button');
+let elems6 = document.querySelectorAll('p');
+button6.addEventListener('click', function () {
+    for (let elem of elems6) {
+        elem.innerHTML = '<b>' + elem.innerHTML + '</b>';
+    }
+});
+
+// 365(7)
+let button7 = document.querySelector('button');
+let elems7 = document.querySelectorAll('p');
+button7.addEventListener('click', function () {
+    let sum = 0;
+    for (let elem of elems7) {
+        sum += Number(elem.textContent);
+    }
+    console.log(sum);
+});
+
+// 365(8)
+let button8 = document.querySelector('button');
+let elems8 = document.querySelectorAll('input');
+button8.addEventListener('click', function () {
+    let sum = 0;
+    for (let elem of elems8) {
+        sum += Number(elem.value);
+    }
+    console.log(sum);
+});
+
+// 365(9)
+let btn9 = document.querySelector('#btn');
+let inp1_9 = document.querySelector('#inp1');
+let inp2_9 = document.querySelector('#inp2');
+let inp3_9 = document.querySelector('#inp3');
+btn9.addEventListener('click', function () {
+    inp3_9.value = Number(inp1_9.value) + Number(inp2_9.value);
+});
+
+// 365(10)
+let btn10 = document.querySelector('#btn');
+let res10 = document.querySelector('#res');
+let inp1_10 = document.querySelector('#inp1');
+let inp2_10 = document.querySelector('#inp2');
+btn10.addEventListener('click', function () {
+    res10.textContent = Number(inp1_10.value) + Number(inp2_10.value);
+});
+
+// 365(11)
+let inputs11 = document.querySelectorAll('input');
+let button11 = document.querySelector('#btn');
+button11.addEventListener('click', function () {
+    for (let input of inputs11) {
+        if (input.value === input.dataset.text) {
+            input.classList.add('right');
+        } else {
+            input.classList.add('wrong');
+        }
+    }
+});
+
+// 365(12)
+let inputs12 = document.querySelectorAll('input');
+let button12 = document.querySelector('#btn');
+let texts12 = ['text1', 'text2', 'text3'];
+button12.addEventListener('click', function () {
+    for (let i = 0; i < inputs12.length; i++) {
+        if (inputs12[i].value === texts12[i]) {
+            inputs12[i].classList.add('right');
+        } else {
+            inputs12[i].classList.add('wrong');
+        }
+    }
+});
+
+// 365(13)
+let inputs13 = document.querySelectorAll('input');
+let btn13 = document.querySelector('#btn');
+btn13.addEventListener('click', function () {
+    let sum = 0;
+    for (let input of inputs13) {
+        sum += Number(input.value);
+    }
+    console.log(sum);
+});
+
+// 365(14)
+let btn14 = document.querySelector('#btn');
+let inp1_14 = document.querySelector('#inp1');
+let inp2_14 = document.querySelector('#inp2');
+let inp3_14 = document.querySelector('#inp3');
+btn14.addEventListener('click', function () {
+    let sum = Number(inp1_14.value) + Number(inp2_14.value);
+    inp3_14.value = sum;
+});
+
+// 365(15)
+let inp15 = document.querySelector('#inp');
+inp15.addEventListener('blur', function () {
+    let digits = inp15.value.split('');
+    let sum = 0;
+    for (let digit of digits) {
+        sum += Number(digit);
+    }
+    console.log(sum);
+});
+
+// 366(1)
+let inp1 = document.querySelector('#inp1');
+let p1 = document.querySelector('#p1');
+inp1.addEventListener('blur', function () {
+    p1.textContent = p1.textContent + inp1.value;
+});
+
+// 366(2)
+let btn2 = document.querySelector('#btn2');
+let inputs2 = document.querySelectorAll('.inp2');
+let p2 = document.querySelector('#p2');
+btn2.addEventListener('click', function () {
+    let sum = 0;
+    for (let inp of inputs2) {
+        sum += Number(inp.value);
+    }
+    p2.textContent = sum;
+});
+
+// 366(3)
+let inp3 = document.querySelector('#inp3');
+inp3.addEventListener('blur', function () {
+    let sum = 0;
+    for (let char of inp3.value) {
+        sum += Number(char);
+    }
+    console.log(sum);
+});
+
+// 366(4)
+let inp4 = document.querySelector('#inp4');
+inp4.addEventListener('blur', function () {
+    let parts = inp4.value.split(',');
+    let sum = 0;
+    for (let num of parts) {
+        sum += Number(num);
+    }
+    console.log(sum / parts.length);
+});
+
+// 366(5)
+let fio = document.querySelector('#fio');
+fio.addEventListener('blur', function () {
+    let parts = fio.value.split(' ');
+    document.querySelector('#surname').value = parts[0];
+    document.querySelector('#name').value = parts[1];
+    document.querySelector('#patronymic').value = parts[2];
+});
+
+// 366(6)
+let inp6 = document.querySelector('#inp6');
+inp6.addEventListener('blur', function () {
+    let parts = inp6.value.split(' ');
+    for (let i = 0; i < parts.length; i++) {
+        parts[i] = parts[i][0].toUpperCase() + parts[i].slice(1);
+    }
+    inp6.value = parts.join(' ');
+});
+
+// 366(7)
+let inp7 = document.querySelector('#inp7');
+inp7.addEventListener('blur', function () {
+    let words = inp7.value.trim().split(/\s+/);
+    console.log(words.length);
+});
+
+// 366(8)
+let inp8 = document.querySelector('#inp8');
+inp8.addEventListener('blur', function () {
+    let parts = inp8.value.split('.');
+    inp8.value = parts[2] + '-' + parts[1] + '-' + parts[0];
+});
+
+// 366(9)
+let btn9 = document.querySelector('#btn9');
+let inp9 = document.querySelector('#inp9');
+btn9.addEventListener('click', function () {
+    let text = inp9.value;
+    let reversed = text.split('').reverse().join('');
+    console.log(text === reversed);
+});
+
+// 366(10)
+let inp10 = document.querySelector('#inp10');
+inp10.addEventListener('blur', function () {
+    console.log(inp10.value.includes('3'));
+});
+
+// 366(11)
+let btn11 = document.querySelector('#btn11');
+let ps11 = document.querySelectorAll('.p11');
+btn11.addEventListener('click', function () {
+    for (let i = 0; i < ps11.length; i++) {
+        ps11[i].textContent += (i + 1);
+    }
+});
+
+// 366(12)
+let links12 = document.querySelectorAll('a');
+for (let link of links12) {
+    link.textContent += ' (' + link.href + ')';
+}
+
+// 366(13)
+let links13 = document.querySelectorAll('a');
+for (let link of links13) {
+    if (link.href.startsWith('http://')) {
+        link.textContent += ' &rarr;';
+    }
+}
+
+// 366(14)
+let ps14 = document.querySelectorAll('.num14');
+for (let p of ps14) {
+    p.addEventListener('click', function () {
+        this.textContent = Number(this.textContent) * Number(this.textContent);
+    });
+}
+
+// 366(15)
+let inp15 = document.querySelector('#inp15');
+inp15.addEventListener('blur', function () {
+    let date = new Date(inp15.value.split('.').reverse().join('-'));
+    let days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+    console.log(days[date.getDay()]);
+});
+
+// 366(16)
+let inp16 = document.querySelector('#inp16');
+let btnPlus = document.querySelector('#btnPlus');
+let btnMinus = document.querySelector('#btnMinus');
+
+btnPlus.addEventListener('click', function () {
+    inp16.value = Number(inp16.value) + 1;
+});
+btnMinus.addEventListener('click', function () {
+    let val = Number(inp16.value) - 1;
+    if (val < 0) val = 0;
+    inp16.value = val;
+});
+
+// 366(17)
+let ps17 = document.querySelectorAll('.p17');
+let inp17 = document.querySelector('#inp17');
+let count17 = 0;
+
+for (let p of ps17) {
+    p.addEventListener('click', function () {
+        count17++;
+        inp17.value = count17;
+    });
+}
+
+// 366(18)
+let divs18 = document.querySelectorAll('.div18');
+for (let div of divs18) {
+    div.textContent = div.textContent.slice(0, 10) + '...';
+}
+
+// 366(19)
+let btn19 = document.querySelector('#btn19');
+let inp19 = document.querySelector('#inp19');
+btn19.addEventListener('click', function () {
+    let chars = 'abcdefghijklmnopqrstuvwxyz';
+    let result = '';
+    for (let i = 0; i < 8; i++) {
+        result += chars[Math.floor(Math.random() * chars.length)];
+    }
+    inp19.value = result;
+});
+
+// 366(20)
+let btn20 = document.querySelector('#btn20');
+let inp20 = document.querySelector('#inp20');
+btn20.addEventListener('click', function () {
+    let arr = inp20.value.split('');
+    arr.sort(function () { return Math.random() - 0.5; });
+    inp20.value = arr.join('');
+});
+
+// 366(21)
+let btn21 = document.querySelector('#btn21');
+let inp21 = document.querySelector('#inp21');
+let p21 = document.querySelector('#p21');
+btn21.addEventListener('click', function () {
+    let f = Number(inp21.value);
+    p21.textContent = ((f - 32) * 5 / 9).toFixed(2);
+});
+
+// 366(22)
+let btn22 = document.querySelector('#btn22');
+let inp22 = document.querySelector('#inp22');
+let p22 = document.querySelector('#p22');
+btn22.addEventListener('click', function () {
+    let n = Number(inp22.value);
+    let fact = 1;
+    for (let i = 1; i <= n; i++) {
+        fact *= i;
+    }
+    p22.textContent = fact;
+});
+
+// 366(23)
+let btn23 = document.querySelector('#btn23');
+let coefs = document.querySelectorAll('.coef');
+let p23 = document.querySelector('#p23');
+btn23.addEventListener('click', function () {
+    let a = Number(coefs[0].value);
+    let b = Number(coefs[1].value);
+    let c = Number(coefs[2].value);
+    let d = b * b - 4 * a * c;
+
+    if (d > 0) {
+        let x1 = (-b + Math.sqrt(d)) / (2 * a);
+        let x2 = (-b - Math.sqrt(d)) / (2 * a);
+        p23.textContent = 'x1 = ' + x1 + ', x2 = ' + x2;
+    } else if (d === 0) {
+        let x = -b / (2 * a);
+        p23.textContent = 'x = ' + x;
+    } else {
+        p23.textContent = 'Нет действительных корней';
+    }
+});
 
 
 
